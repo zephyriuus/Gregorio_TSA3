@@ -1,7 +1,7 @@
         </main>
 
         <footer>
-            <p>&copy; {{ date('Y') }} Tasks for Today</p>
+            <p>&copy; {{ date('Y') }} Astrelyx | Alezzandra Isabel B. Gregorio | TC37</p>
         </footer>
     </div>
 </body>

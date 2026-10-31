@@ -1,9 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Quicksand:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+
+:root {
+    --butter-yellow: #FEF9B7;
+    --soft-pink: #FFB2C3;
+    --hot-pink: #FF819C;
+    --strawberry-red: #CE4A4A;
+    --dark-cherry: #75172D;
+}
 
 * {
     margin: 0;
@@ -12,135 +21,149 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #CE4A4A;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--strawberry-red);
     line-height: 1.7;
-    background-color: #FDF8F2;
-}
-
-.container {
-    max-width: 1000px;
+    background-color: var(--butter-yellow);
+    background-image: radial-gradient(#FFFFFF 20%, transparent 21%);
+    background-size: 30px 30px;
     min-height: 100vh;
-    margin: 0 auto;
-    padding: 0 20px;
-
     display: flex;
     flex-direction: column;
 }
 
+h1{
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    color: var(--strawberry-red);
+    font-weight: 800;
+    font-size: 1.8rem;
+}
+
+h2, h3, .logo {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    color: var(--dark-cherry);
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
 header {
+    width: 100%;
+    background-color: var(--soft-pink);
+    border-bottom: 10px double white;
+    border-top: 10px double white;
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-
-    margin-top: 20px;
-    padding: 25px 30px;
-
-    background-color: #FEF9B7;
-    border-radius: 30px;
-    box-shadow: 0 8px 0 #FBDD95;
+    flex-wrap: nowrap;
 }
 
 .logo {
-    color: #CE4A4A;
-    font-size: 24px;
-    font-weight: bold;
+    font-size: 30px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-shadow: 2px 2px 0 var(--strawberry-red);
 }
 
 nav {
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 10px;
 }
 
 nav a {
-    padding: 9px 18px;
-    color: #CE4A4A;
-    font-weight: bold;
+    padding: 5px 24px;
+    background-color: white;
+    color: var(--strawberry-red);
+    font-weight: 700;
     text-decoration: none;
     border-radius: 999px;
+    box-shadow: 0 3px 0 var(--strawberry-red);
+    transition: all 0.1s ease;
 }
 
 nav a:hover {
-    background-color: #FFB2C3;
-    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--strawberry-red);
 }
 
 nav a.active {
-    background-color: #FF819C;
+    background-color: var(--strawberry-red);
     color: white;
+    box-shadow: 0 3px 0 var(--dark-cherry);
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 main {
     flex: 1;
-    padding: 45px 0;
-}
-
-h1 {
-    margin-bottom: 12px;
-    color: #75172D;
-}
-
-h2,
-h3 {
-    margin-bottom: 8px;
-    color: #75172D;
-}
-
-p {
-    margin-bottom: 15px;
 }
 
 .task-list {
     margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .task-card,
 .profile-card,
 .about-card {
-    margin-bottom: 20px;
-    padding: 25px;
-
+    padding: 30px;
     background-color: white;
-    border: 3px solid #FFB8E3;
+    border: 3px solid var(--soft-pink); 
     border-radius: 25px;
+    position: relative;
+    transition: transform 0.3s ease;
 }
 
-.task-card p {
-    margin-bottom: 8px;
+.task-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--hot-pink);
 }
 
 .status {
     display: inline-block;
-    padding: 5px 12px;
-
-    background-color: #FF819C;
-    color: white;
+    margin-top: 10px;
+    padding: 5px 15px;
+    background-color: var(--butter-yellow);
+    color: var(--strawberry-red);
+    border: 2px solid var(--hot-pink);
     border-radius: 999px;
     font-size: 13px;
-    font-weight: bold;
-}
-
-.profile-card,
-.about-card {
-    max-width: 700px;
+    font-weight: 700;
 }
 
 footer {
     padding: 25px 0;
-    color: #CE4A4A;
+    color: var(--strawberry-red);
     text-align: center;
+    font-weight: 700;
+    border-top: 3px solid var(--soft-pink);
+    margin-top: 40px;
 }
 
-@media (max-width: 600px) {
-    header {
-        align-items: flex-start;
+footer p {
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .header-inner {
         flex-direction: column;
+        gap: 15px;
     }
-
-    nav a {
-        padding: 7px 12px;
-    }
-}
+}  

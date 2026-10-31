@@ -5,7 +5,6 @@
 
 <section class="hero">
     <h1>All Tasks</h1>
-    <p>Here is the complete list of tasks.</p>
 
     <div class="task-list">
         @if ($tasks->isEmpty())
