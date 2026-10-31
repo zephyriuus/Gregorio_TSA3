@@ -1,5 +1,5 @@
 @include('partials.header', [
-    'title' => 'Home - Tasks for Today',
+    'title' => 'Home',
     'active' => 'home'
 ])
 
