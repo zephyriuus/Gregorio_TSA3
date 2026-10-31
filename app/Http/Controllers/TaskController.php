@@ -20,13 +20,13 @@ class TaskController extends Controller
     {
         $user = User::first();
 
-        return view('profile', [
+        return view('profile.index', [
             'user' => $user,
         ]);
     }
 
     public function about()
     {
-        return view('about');
+        return view('about.index');
     }
 }
