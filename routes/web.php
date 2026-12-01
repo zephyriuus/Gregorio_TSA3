@@ -1,19 +1,30 @@
 <?php
 
-use App\Http\Controllers\TaskController;
-use App\Models\Task;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
-    $tasks = Task::whereDate('task_date', today())
-        ->orderBy('task_date')
-        ->get();
-
-    return view('home.index', [
-        'tasks' => $tasks,
-    ]);
+    return view('welcome');
 });
 
-Route::get('/tasks', [TaskController::class, 'index']);
-Route::get('/profile', [TaskController::class, 'profile']);
-Route::get('/about', [TaskController::class, 'about']);
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::resource('customers', CustomerController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update']);
+
+    Route::resource('users', UserController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update']);
+});
+
+require __DIR__.'/auth.php';

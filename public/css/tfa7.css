@@ -1,0 +1,194 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff4f7;
+    color: #3f1d2e;
+}
+
+header {
+    background: #d94f70;
+    padding: 18px 30px;
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #d94f70;
+    background: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #ffe0e8;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.hero {
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: #a92e50;
+    margin-bottom: 8px;
+}
+
+.button {
+    display: inline-block;
+    background: #d94f70;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: #b93658;
+}
+
+.button.secondary {
+    background: #777;
+}
+
+.record-list {
+    display: grid;
+    gap: 15px;
+}
+
+.record-card {
+    background: white;
+    border: 1px solid #f0b7c5;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px #e7cbd2;
+}
+
+.record-card h2 {
+    margin: 0 0 5px;
+    color: #a92e50;
+}
+
+.form-card {
+    max-width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #e7cbd2;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.form-card input {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #dca3b3;
+    border-radius: 6px;
+}
+
+.form-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+.alert {
+    max-width: 600px;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #ffe2e8;
+    color: #8b1e3f;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+@media (max-width: 700px) {
+    .header-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .record-card {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+}
+
+button,
+.form-card button {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover,
+.form-card button:hover {
+    background: #1d4ed8;
+}
+
+.record-card a:not(.button) {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 6px;
+    background: #6b7280;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.record-card a:not(.button):hover {
+    background: #4b5563;
+}
